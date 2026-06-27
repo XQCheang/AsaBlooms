@@ -4,10 +4,11 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = getPost("library", params.slug);
+  const { slug } = await params;
+  const post = getPost("library", slug);
   return { title: post?.title ?? "Not Found", description: post?.excerpt };
 }
 
@@ -15,8 +16,9 @@ export async function generateStaticParams() {
   return getPosts("library").map((p) => ({ slug: p.slug }));
 }
 
-export default function LibraryPostPage({ params }: Props) {
-  const post = getPost("library", params.slug);
+export default async function LibraryPostPage({ params }: Props) {
+  const { slug } = await params;
+  const post = getPost("library", slug);
   if (!post) notFound();
 
   return (
