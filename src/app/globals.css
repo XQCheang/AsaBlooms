@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bloom-50 text-bloom-900;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-bloom-600 text-white px-6 py-3 rounded-full font-medium hover:bg-bloom-700 transition-colors duration-200 inline-block;
+  }
+  .btn-secondary {
+    @apply border border-bloom-600 text-bloom-700 px-6 py-3 rounded-full font-medium hover:bg-bloom-50 transition-colors duration-200 inline-block;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-bloom-100 p-6;
+  }
+  .prose-bloom h1 { @apply text-3xl font-bold text-bloom-900 mb-4; }
+  .prose-bloom h2 { @apply text-2xl font-semibold text-bloom-800 mt-8 mb-3; }
+  .prose-bloom h3 { @apply text-xl font-semibold text-bloom-700 mt-6 mb-2; }
+  .prose-bloom p  { @apply text-bloom-800 leading-relaxed mb-4; }
+  .prose-bloom ul { @apply list-disc pl-6 mb-4 text-bloom-800; }
+  .prose-bloom li { @apply mb-1; }
+}
